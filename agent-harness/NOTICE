@@ -1,0 +1,12 @@
+CLI-Anything WhatsApp
+
+The CLI harness, draft model and REPL skin derive from HKUDS/CLI-Anything,
+https://github.com/HKUDS/CLI-Anything, revision 34f519533bc175d2fe287ab8316b0dd99bb9cc43,
+under the Apache License, Version 2.0.
+
+The standalone linked-device backend uses WhiskeySockets/Baileys (MIT license)
+and node-qrcode (MIT license). Their license files are installed with the locked
+npm dependencies. This distribution contains the bridge source and lockfile.
+
+Standalone transport, durable SQLite authentication and receipts, portable setup,
+packaging and regression coverage were added in version 2.0.0.

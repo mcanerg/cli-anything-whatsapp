@@ -1,0 +1,6 @@
+include LICENSE NOTICE
+recursive-include cli_anything/whatsapp/skills *.md
+recursive-include cli_anything/whatsapp/bridge *.mjs *.json
+include cli_anything/whatsapp/README.md
+prune cli_anything/whatsapp/bridge/node_modules
+prune cli_anything/whatsapp/tests
