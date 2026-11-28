@@ -106,11 +106,17 @@ outputs/cli-anything-whatsapp/agent-harness/cli_anything/whatsapp/tests/test_ful
 
 - Isolated sdist and wheel builds completed.
 - Wheel contents include the Node bridge, npm lockfile and packaged skill.
-- The wheel installed in a separate virtual environment and imported from its site-packages directory. All 36 Python tests also passed against this installed wheel from outside the checkout.
+- The wheel installed in a separate virtual environment and imported from its site-packages directory. All 37 Python tests passed against the release wheel from outside the checkout after the publication fixes.
 - Setup in a fresh data/cache directory installed the real Node dependencies. Doctor imported Baileys and verified SQLite. An unpaired status check returned needs_login.
 - Twine metadata validation passed for both distribution files.
 - Source scanning found no personal absolute paths or former application/port dependencies.
 
+### GitHub publication validation
+
+All six matrix jobs passed on Ubuntu, macOS and Windows with Python 3.10 and 3.13 and Node.js 24.22.3. Each job ran 37 Python tests, 15 Node tests, locked dependency setup, the real doctor check, distribution builds and Twine validation. The additional Python case covers piped REPL input under cp1252 encoding. [Successful workflow run](https://github.com/mcanerg/cli-anything-whatsapp/actions/runs/46138063876).
+
+The initial workflow context error and Windows piped-REPL Unicode failure were corrected before publishing release assets. A rebuilt wheel passed all 37 Python tests in the isolated installed-wheel environment. Every bundled source file matched the checkout byte for byte.
+
 ### Coverage limits
 
-Linux and Windows jobs are configured in GitHub Actions. They have not been executed during this local preparation. Automated send failure cases use an injected socket. The live test records WhatsApp acceptance and request replay behavior. Recipient delivery and read receipts are outside the exposed interface.
+Automated send failure cases use an injected socket. Live account pairing and sending were checked on macOS. The live test records WhatsApp acceptance and request replay behavior. Recipient delivery and read receipts are outside the exposed interface.

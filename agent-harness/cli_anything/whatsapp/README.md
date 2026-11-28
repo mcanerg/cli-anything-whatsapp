@@ -6,10 +6,15 @@ A standalone WhatsApp linked-device CLI for scripts and AI agents. It provides Q
 
 Use Python 3.10 or newer and Node.js 24 or newer with npm. Node.js LTS installers are available from [nodejs.org](https://nodejs.org/en/download).
 
-From the downloaded or cloned repository directory, install the CLI with pipx.
+Install the published release with pipx.
 
 ```sh
-pipx install ./agent-harness
+pipx install https://github.com/mcanerg/cli-anything-whatsapp/releases/download/v2.0.0/cli_anything_whatsapp-2.0.0-py3-none-any.whl
+```
+
+From the downloaded or cloned repository directory, `pipx install ./agent-harness` also installs the CLI. Then initialize the backend and pair your account.
+
+```sh
 cli-anything-whatsapp setup
 cli-anything-whatsapp --json doctor
 cli-anything-whatsapp login

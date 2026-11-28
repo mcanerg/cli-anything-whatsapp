@@ -7,6 +7,8 @@ setup(
     name="cli-anything-whatsapp",
     version="2.0.0",
     description="Standalone WhatsApp linked-device CLI with durable send receipts",
+    url="https://github.com/mcanerg/cli-anything-whatsapp",
+    project_urls={"Issues": "https://github.com/mcanerg/cli-anything-whatsapp/issues"},
     long_description=(ROOT / "cli_anything/whatsapp/README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     author="CLI-Anything Contributors",
