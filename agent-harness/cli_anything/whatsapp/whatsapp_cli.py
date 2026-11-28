@@ -311,25 +311,30 @@ def save(state: State):
 def repl(state: State):
     """Start the interactive REPL."""
     skin = ReplSkin("whatsapp", version="2.0.0", history_file=str(state.session.path.parent / "history"))
-    skin.print_banner()
-    skin.help({
-        "setup": "Install the standalone backend.",
-        "login": "Pair a linked WhatsApp device.",
-        "status": "Check the linked-device connection.",
-        "draft new": "Create a draft (--phone or --self).",
-        "draft set-recipient": "Set the recipient number.",
-        "draft set-text": "Set message text.",
-        "draft show": "Show the draft.",
-        "prepare": "Open the prefilled chat.",
-        "send": "Prepare and optionally submit.",
-        "save": "Save the draft.",
-        "exit": "Leave the REPL.",
-    })
-    pt_session = skin.create_prompt_session()
+    interactive = sys.stdin.isatty() and sys.stdout.isatty()
+    if interactive:
+        skin.print_banner()
+        skin.help({
+            "setup": "Install the standalone backend.",
+            "login": "Pair a linked WhatsApp device.",
+            "status": "Check the linked-device connection.",
+            "draft new": "Create a draft (--phone or --self).",
+            "draft set-recipient": "Set the recipient number.",
+            "draft set-text": "Set message text.",
+            "draft show": "Show the draft.",
+            "prepare": "Open the prefilled chat.",
+            "send": "Prepare and optionally submit.",
+            "save": "Save the draft.",
+            "exit": "Leave the REPL.",
+        })
+        pt_session = skin.create_prompt_session()
+        commands = iter(lambda: skin.get_input(pt_session), None)
+    else:
+        click.echo("CLI-Anything WhatsApp v2.0.0")
+        commands = iter(sys.stdin.readline, "")
     try:
-        while True:
-            line = skin.get_input(pt_session)
-            if line is None or line.strip().lower() in {"exit", "quit"}:
+        for line in commands:
+            if line.strip().lower() in {"exit", "quit"}:
                 break
             if not line.strip():
                 continue
@@ -339,7 +344,8 @@ def repl(state: State):
             except click.ClickException as error:
                 error.show()
     finally:
-        skin.print_goodbye()
+        if interactive:
+            skin.print_goodbye()
 
 
 def main():

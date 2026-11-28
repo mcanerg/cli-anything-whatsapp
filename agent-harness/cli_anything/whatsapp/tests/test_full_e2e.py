@@ -85,7 +85,10 @@ class TestCLISubprocess:
         saved=json.loads(path.read_text())
         assert saved['text']=='second' and saved['recipient']['phone']=='15555550199'
 
-    def test_default_invocation_opens_repl_and_accepts_exit(self):
+    @pytest.mark.parametrize('encoding', [None, 'cp1252'])
+    def test_default_invocation_opens_repl_and_accepts_exit(self, encoding):
+        if encoding:
+            self.environment['PYTHONIOENCODING'] = encoding
         completed=subprocess.run(self.command,input='exit\n',capture_output=True,text=True,env=self.environment,timeout=15)
         assert completed.returncode==0
         assert 'whatsapp' in completed.stdout.lower()
