@@ -14,8 +14,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     env:
       CLI_ANYTHING_FORCE_INSTALLED: '1'
-      CLI_ANYTHING_WHATSAPP_HOME: ${{ runner.temp }}/whatsapp-state
-      CLI_ANYTHING_WHATSAPP_CACHE: ${{ runner.temp }}/whatsapp-cache
+      CLI_ANYTHING_WHATSAPP_HOME: ${{ github.workspace }}/.whatsapp-ci-state
+      CLI_ANYTHING_WHATSAPP_CACHE: ${{ github.workspace }}/.whatsapp-ci-cache
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
